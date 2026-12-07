@@ -1,0 +1,583 @@
+/* =========================================================
+   Visual "transmissão oficial": preto, branco e vermelho de corrida.
+   Superfícies chapadas, linhas finas, números grandes, foco branco.
+   Carregado depois de theme.css e sobrepõe o visual antigo.
+   ========================================================= */
+@import '@fontsource/titillium-web/400.css';
+@import '@fontsource/titillium-web/600.css';
+@import '@fontsource/titillium-web/700.css';
+@import '@fontsource/titillium-web/900.css';
+@import '@fontsource/titillium-web/600-italic.css';
+@import '@fontsource/titillium-web/700-italic.css';
+
+:root {
+  --bg: #08080b;
+  --bg-2: #0e0e12;
+  --panel: #121217;
+  --panel-2: #191920;
+  --panel-3: #22222b;
+  --line: rgba(255, 255, 255, 0.075);
+  --line-2: rgba(255, 255, 255, 0.14);
+  --text: #f6f6f8;
+  --text-2: #b6b6c2;
+  --text-3: #74747f;
+  --accent: #e8112d;
+  --accent-2: #ff3d55;
+  --accent-soft: rgba(232, 17, 45, 0.13);
+  --font-display: 'Titillium Web', 'Barlow Condensed', sans-serif;
+  --font-body: 'Titillium Web', 'Inter', system-ui, sans-serif;
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --radius: 2px;
+  --radius-lg: 4px;
+}
+
+body {
+  font-size: 14.5px;
+  letter-spacing: 0.005em;
+  background: var(--bg);
+}
+
+/* tipografia: títulos firmes, itálico só onde é marca */
+.display {
+  font-weight: 900;
+  letter-spacing: -0.005em;
+  line-height: 0.95;
+}
+.eyebrow {
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  font-size: 11px;
+  color: var(--text-3);
+}
+.page-head h1,
+.qr-head h1,
+.opt-head h1,
+.cr-head h1 {
+  font-style: normal;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.page-head h1::after,
+.qr-head h1::after,
+.opt-head h1::after {
+  content: '';
+  display: block;
+  width: 42px;
+  height: 4px;
+  margin-top: 8px;
+  background: var(--accent);
+}
+
+/* ---------- painéis ---------- */
+.panel {
+  border-radius: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.panel::before {
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 22px;
+  transform: none;
+  border-radius: 0;
+  background: var(--accent);
+}
+.panel-head {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.035), transparent 70%);
+}
+.panel-title {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+}
+.chip {
+  border-radius: 2px;
+  background: var(--panel-3);
+  border-color: var(--line-2);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* ---------- botões ---------- */
+.btn {
+  border-radius: 0;
+  clip-path: none;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  font-size: 14px;
+  padding: 11px 22px;
+  background: var(--panel-2);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  transition: background 0.12s, color 0.12s, box-shadow 0.12s;
+}
+.btn:hover,
+.btn:focus-visible {
+  transform: none;
+  background: var(--panel-3);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.btn.primary {
+  background: var(--accent);
+  box-shadow: none;
+}
+.btn.primary::after {
+  display: none;
+}
+.btn.primary:hover {
+  background: #ff1f3d;
+  filter: none;
+}
+.btn.ghost {
+  box-shadow: none;
+}
+.btn.lg {
+  padding: 15px 30px;
+  font-size: 17px;
+  letter-spacing: 0.12em;
+}
+.btn.sm {
+  clip-path: none;
+  padding: 7px 14px;
+  font-size: 12.5px;
+}
+
+/* ---------- foco (controle/teclado): bloco branco, texto preto ---------- */
+body[data-input='pad'] :focus,
+body[data-input='keys'] :focus {
+  filter: none;
+  transform: none;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+body[data-input='pad'] .btn:focus,
+body[data-input='keys'] .btn:focus,
+body[data-input='pad'] .menu-btn:focus,
+body[data-input='keys'] .menu-btn:focus,
+body[data-input='pad'] .pk-row:focus,
+body[data-input='keys'] .pk-row:focus,
+body[data-input='pad'] .pm-item:focus,
+body[data-input='keys'] .pm-item:focus,
+body[data-input='pad'] .pm-row:focus,
+body[data-input='keys'] .pm-row:focus,
+body[data-input='pad'] .gmenu-item:focus,
+body[data-input='keys'] .gmenu-item:focus {
+  outline: none;
+  background: #fff !important;
+  color: #08080b !important;
+  box-shadow: inset 4px 0 0 var(--accent) !important;
+}
+body[data-input='pad'] .pk-row:focus small,
+body[data-input='keys'] .pk-row:focus small,
+body[data-input='pad'] .pm-row:focus small,
+body[data-input='keys'] .pm-row:focus small,
+body[data-input='pad'] .menu-btn:focus .mb-sub,
+body[data-input='keys'] .menu-btn:focus .mb-sub {
+  color: #44444d;
+}
+body[data-input='pad'] .pk-row:focus .pk-bar,
+body[data-input='keys'] .pk-row:focus .pk-bar,
+body[data-input='pad'] .pm-row:focus .pm-bar,
+body[data-input='keys'] .pm-row:focus .pm-bar {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- linhas de ajuste e itens de menu ---------- */
+.pk-row,
+.pm-row,
+.pm-item,
+.gmenu-item {
+  clip-path: none;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.025);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.pk-row:hover,
+.pm-row:hover,
+.pm-item:hover,
+.gmenu-item:hover {
+  transform: none;
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--line);
+}
+.pk-row:focus,
+.pm-row:focus,
+.pm-item:focus {
+  transform: none;
+}
+.pm-item.primary {
+  background: var(--accent);
+  border-color: transparent;
+}
+.pm-item.primary:hover {
+  background: #ff1f3d;
+  box-shadow: none;
+}
+.pk-arrow,
+.pm-arrow {
+  font-weight: 400;
+}
+
+/* ---------- abas ---------- */
+.gtab,
+.subtab {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-size: 13.5px;
+}
+.gtab.on::after,
+.subtab.on::after {
+  transform: none;
+  box-shadow: none;
+  height: 3px;
+  left: 12px;
+  right: 12px;
+  background: var(--accent);
+  animation: none;
+}
+
+/* ---------- barra superior da carreira ---------- */
+.shell-bg {
+  background:
+    linear-gradient(180deg, rgba(232, 17, 45, 0.06), transparent 240px),
+    radial-gradient(900px 500px at 100% 0%, color-mix(in srgb, var(--cat) 9%, transparent), transparent 70%),
+    var(--bg);
+}
+.shell-bg::after {
+  animation: none;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.25) 0 2px, transparent 2px 4px);
+  opacity: 0.6;
+}
+.gbar {
+  background: #050507;
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: none;
+  padding: 0 18px;
+  min-height: 56px;
+}
+.gbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent) 0 160px, transparent 160px);
+}
+.gbar {
+  position: relative;
+}
+.gbar-logo b {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.04em;
+}
+.gbar-logo span {
+  font-family: var(--font-display);
+  letter-spacing: 0.24em;
+}
+.gtabs {
+  align-self: stretch;
+}
+.gtab {
+  padding: 0 14px;
+  height: 100%;
+  min-height: 56px;
+}
+.gtab.on {
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.06));
+}
+.gtab.on::after {
+  bottom: 0;
+}
+.gdriver {
+  clip-path: none;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--line);
+  padding: 4px 12px;
+}
+.gdriver b {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.gicon {
+  border-radius: 0;
+}
+.gfoot {
+  background: #050507;
+  border-top: 1px solid var(--line);
+}
+.gmenu-card {
+  clip-path: none;
+  background: #0e0e12;
+  border: 1px solid var(--line-2);
+  border-top: 3px solid var(--accent);
+}
+.gmenu-title {
+  font-style: normal;
+}
+
+/* ---------- tabelas estilo transmissão ---------- */
+.table th {
+  background: #0d0d11;
+  color: var(--text-3);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  font-size: 10.5px;
+  border-bottom: 1px solid var(--line-2);
+}
+.table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+  font-weight: 600;
+}
+.table tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.018);
+}
+.table tr:hover td {
+  background: rgba(255, 255, 255, 0.05);
+}
+.table tr.me td {
+  background: rgba(232, 17, 45, 0.16) !important;
+}
+.table tr.me td:first-child {
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+.pos {
+  border-radius: 0;
+  width: 28px;
+  height: 24px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 14px;
+  background: #fff;
+  color: #0b0b0f;
+}
+.pos.p1 {
+  background: var(--gold);
+}
+.pos.p2 {
+  background: var(--silver);
+}
+.pos.p3 {
+  background: var(--bronze);
+}
+.team-bar {
+  width: 4px;
+  height: 20px;
+  border-radius: 0;
+}
+
+/* ---------- formulários ---------- */
+input,
+select,
+textarea {
+  border-radius: 0;
+  background: #0b0b0f;
+  border-color: var(--line-2);
+}
+input:focus,
+select:focus {
+  border-color: #fff;
+  box-shadow: none;
+}
+input[type='range'] {
+  border-radius: 0;
+  height: 4px;
+}
+input[type='range']::-webkit-slider-thumb {
+  border-radius: 0;
+  width: 12px;
+  height: 20px;
+  background: #fff;
+  border: 0;
+}
+
+/* ---------- glifos de controle ---------- */
+.pad-hints {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+}
+.kbd {
+  border-radius: 2px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  box-shadow: none;
+  background: #1b1b22;
+}
+
+/* ---------- menu principal ---------- */
+.menu {
+  background: radial-gradient(1100px 700px at 72% 55%, #1a1a22 0%, #0a0a0e 55%, #050507 100%);
+}
+.menu-bg {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 4px),
+    linear-gradient(90deg, rgba(5, 5, 7, 0.97) 0%, rgba(5, 5, 7, 0.7) 36%, transparent 62%);
+}
+.menu-btn {
+  border-radius: 0;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: rgba(16, 16, 21, 0.82);
+  backdrop-filter: blur(6px);
+  padding: 13px 52px 13px 20px;
+}
+.menu-btn:hover {
+  background: rgba(32, 32, 40, 0.9);
+  border-left-color: var(--accent);
+}
+.menu-btn.primary {
+  background: var(--accent);
+  box-shadow: none;
+  border-left-color: #fff;
+}
+.mb-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: 0.03em;
+}
+.mb-sub {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-size: 13px;
+}
+.logo-top,
+.logo-bottom {
+  font-family: var(--font-display);
+  font-weight: 900;
+}
+.save-main {
+  border-radius: 0;
+}
+
+/* ---------- grupos e cartões de escolha ---------- */
+.pick {
+  border-radius: 0;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+}
+.pick.on {
+  background: #fff;
+  color: #0b0b0f;
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+.pick.on b {
+  color: #0b0b0f;
+}
+.pick.on svg path {
+  stroke: #0b0b0f;
+}
+.qr-seg button,
+.seg-btn,
+.seg button {
+  clip-path: none;
+  border-radius: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.qr-seg button.on,
+.seg-btn.on,
+.seg button.on {
+  background: #fff;
+  color: #0b0b0f;
+  border-color: #fff;
+}
+body[data-input='pad'] .cg:focus,
+body[data-input='keys'] .cg:focus,
+body[data-input='pad'] .cyc:focus,
+body[data-input='keys'] .cyc:focus {
+  outline: 2px solid #fff;
+  outline-offset: 0;
+  background: rgba(255, 255, 255, 0.04);
+  border-color: transparent;
+}
+
+/* ---------- HUD de corrida: menus no mesmo padrão ---------- */
+.pm-card,
+.retire-card,
+.modal-card {
+  clip-path: none;
+  border-radius: 0;
+  background: #0d0d11;
+  border: 1px solid var(--line-2);
+  border-top: 3px solid var(--accent);
+}
+.pm-head h2,
+.retire-card h2 {
+  font-style: normal;
+}
+
+/* dicas que dependem do dispositivo */
+body:not([data-input='pad']) .only-pad {
+  display: none !important;
+}
+body[data-input='pad'] .only-keys {
+  display: none !important;
+}
+html.noanim *,
+html.noanim *::before,
+html.noanim *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* barras de atributo em segmentos */
+.attr-track {
+  position: relative;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+.attr-fill {
+  height: 100%;
+  transition: width 0.5s;
+}
+.attr-track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), #0e0e12 calc(10% - 2px) 10%);
+}
+.attr-val {
+  font-family: var(--font-display);
+  font-weight: 900 !important;
+  font-size: 15px;
+}
+
+/* barra de abas: cabe tudo */
+.gtab {
+  padding: 0 11px;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+}
+.gbar-go {
+  max-width: none;
+}
+.table td {
+  padding: 6px 10px;
+}
+.table th {
+  padding: 7px 10px;
+}

@@ -1,0 +1,84 @@
+.logo2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  user-select: none;
+}
+.logo-svg {
+  display: block;
+  flex: none;
+}
+.logo2-words {
+  display: grid;
+  line-height: 1;
+}
+.logo2-top {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  color: #fff;
+}
+.logo2-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.46em;
+  color: var(--accent);
+}
+.logo2-bottom i {
+  height: 2px;
+  background: var(--accent);
+  flex: none;
+}
+.logo2-sub {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.logo2.lg .logo2-top {
+  font-size: 54px;
+  margin-bottom: 2px;
+}
+.logo2.lg .logo2-bottom {
+  font-size: 17px;
+}
+.logo2.lg .logo2-bottom i {
+  width: 22px;
+}
+
+.logo2.sm {
+  gap: 9px;
+}
+.logo2.sm .logo2-top {
+  font-size: 18px;
+}
+.logo2.sm .logo2-bottom {
+  font-size: 8.5px;
+  letter-spacing: 0.5em;
+  gap: 5px;
+  margin-top: 2px;
+}
+.logo2.sm .logo2-bottom i {
+  width: 10px;
+  height: 1.5px;
+}
+.logo2.sm .logo2-sub {
+  font-size: 9.5px;
+  margin-top: 3px;
+  color: var(--cat, var(--text-3));
+}
+@media (max-height: 760px) {
+  .logo2.lg .logo2-top {
+    font-size: 44px;
+  }
+  .logo2.lg .logo-svg {
+    width: 76px;
+    height: 45px;
+  }
+}

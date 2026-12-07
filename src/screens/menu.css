@@ -1,0 +1,211 @@
+.menu {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(1200px 700px at 72% 55%, #1a2232 0%, #0a0d13 55%, #050608 100%);
+}
+.menu-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 46px),
+    linear-gradient(90deg, rgba(5, 6, 8, 0.95) 0%, rgba(5, 6, 8, 0.6) 38%, transparent 60%);
+  z-index: 1;
+  pointer-events: none;
+}
+.menu-car {
+  position: absolute;
+  inset: 0 0 0 22%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 28%);
+}
+.menu-left {
+  position: absolute;
+  z-index: 2;
+  left: 6vw;
+  top: 0;
+  bottom: 0;
+  width: min(460px, 90vw);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 34px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.logo-mark {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  clip-path: polygon(22% 100%, 48% 0, 100% 0, 92% 22%, 60% 22%, 55% 40%, 85% 40%, 78% 60%, 49% 60%, 38% 100%);
+  filter: drop-shadow(0 8px 24px rgba(232, 17, 45, 0.5));
+}
+.logo-top,
+.logo-bottom {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  line-height: 0.86;
+}
+.logo-top {
+  font-size: 56px;
+  color: #fff;
+}
+.logo-bottom {
+  font-size: 56px;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+}
+.tagline {
+  color: var(--text-2);
+  font-size: 16px;
+  margin: 16px 0 0;
+  max-width: 380px;
+}
+.menu-buttons {
+  display: grid;
+  gap: 10px;
+}
+.menu-btn {
+  position: relative;
+  display: grid;
+  text-align: left;
+  padding: 14px 52px 14px 20px;
+  background: rgba(17, 22, 32, 0.75);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s, background 0.2s;
+}
+.menu-btn:hover {
+  border-color: var(--line-2);
+  background: rgba(29, 37, 51, 0.85);
+}
+.menu-btn.primary {
+  background: linear-gradient(90deg, rgba(232, 17, 45, 0.92), rgba(255, 106, 61, 0.8));
+  border-color: transparent;
+  box-shadow: 0 10px 34px rgba(232, 17, 45, 0.3);
+}
+.mb-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+}
+.mb-sub {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.65);
+}
+.mb-arrow {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  opacity: 0.7;
+}
+.saves {
+  display: grid;
+  gap: 6px;
+  max-height: 220px;
+  overflow: auto;
+}
+.save-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.save-main {
+  flex: 1;
+  display: grid;
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+.save-main:hover {
+  border-color: var(--accent);
+}
+.save-main span {
+  font-size: 12px;
+  color: var(--text-3);
+}
+.menu-foot {
+  font-size: 12px;
+}
+.menu-left {
+  justify-content: safe center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  /* folga para o deslize do hover/foco não criar barra horizontal */
+  padding: 24px 16px 24px 6px;
+  margin-left: -6px;
+  box-sizing: content-box;
+}
+.menu-left::-webkit-scrollbar {
+  display: none;
+}
+.menu-foot {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.menu-foot .pad-hints {
+  justify-content: flex-start;
+}
+@media (max-height: 760px) {
+  .menu-left {
+    gap: 18px;
+  }
+  .logo-top,
+  .logo-bottom {
+    font-size: 42px;
+  }
+  .logo-mark {
+    width: 48px;
+    height: 48px;
+  }
+  .tagline {
+    margin-top: 8px;
+  }
+  .menu-btn {
+    padding: 10px 52px 10px 18px;
+  }
+  .mb-title {
+    font-size: 20px;
+  }
+  .menu-buttons {
+    gap: 7px;
+  }
+}
+.menu-legal {
+  position: absolute;
+  z-index: 2;
+  right: 3vw;
+  bottom: 14px;
+  max-width: min(520px, 60vw);
+  margin: 0;
+  text-align: right;
+  font-size: 11px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.42);
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  .menu-legal {
+    left: 16px;
+    right: 16px;
+    max-width: none;
+    text-align: left;
+  }
+}

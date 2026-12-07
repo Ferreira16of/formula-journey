@@ -1,0 +1,26 @@
+import type { Settings } from './types';
+
+export const DEFAULT_SETTINGS: Settings = {
+  difficulty: 85,
+  raceLength: 'curta',
+  abs: true,
+  tractionControl: true,
+  racingLine: 'curvas',
+  brakeAssist: false,
+  autoGearbox: true,
+  steeringAssist: true,
+  graphics: 'alto',
+  soundOn: true,
+  masterVolume: 0.7,
+  engineVolume: 0.8,
+  effectsVolume: 0.8,
+  ambienceVolume: 0.7,
+  uiVolume: 0.8,
+  padDeadzone: 0.08,
+  padLinearity: 1.5,
+  padSaturation: 1,
+  triggerDeadzone: 0.03,
+  vibration: true,
+  units: 'kmh',
+  camera: 'perseguicao',
+};

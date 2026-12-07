@@ -1,0 +1,166 @@
+/* ---------- linhas de ajuste (controle) ---------- */
+.pk-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: clamp(7px, 1.25vh, 11px) 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text);
+  cursor: pointer;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 14.5px;
+  font-weight: 600;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  transition: background 0.12s, border-color 0.12s, transform 0.12s;
+}
+.pk-row:hover,
+.pk-row:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: rgba(232, 17, 45, 0.15);
+  transform: translateX(3px);
+}
+.pk-row:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.pk-label {
+  display: grid;
+  gap: 1px;
+}
+.pk-label small {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+.pk-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 200px;
+}
+.pk-value b {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.pk-arrow {
+  font-style: normal;
+  font-size: 22px;
+  line-height: 1;
+  padding: 0 4px;
+  opacity: 0.35;
+}
+.pk-row:hover .pk-arrow,
+.pk-row:focus .pk-arrow {
+  opacity: 1;
+  color: var(--accent);
+}
+.pk-bar {
+  display: inline-block;
+  width: 110px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.pk-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+/* ---------- grupo de cartões ---------- */
+.cg {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-height: 0;
+  padding: 6px 8px 8px;
+  margin: 0 -8px;
+  border: 1px solid transparent;
+  outline: none;
+  transition: border-color 0.12s, background 0.12s;
+}
+.cg-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cg-hint {
+  margin-left: auto;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.cg-body {
+  min-height: 0;
+}
+body[data-input='pad'] .cg:focus,
+body[data-input='keys'] .cg:focus {
+  border-color: rgba(232, 17, 45, 0.7);
+  background: rgba(232, 17, 45, 0.06);
+}
+body[data-input='pad'] .cg:focus .cg-hint,
+body[data-input='keys'] .cg:focus .cg-hint {
+  opacity: 1;
+}
+
+/* ---------- abas internas (LT/RT) ---------- */
+.subtabs {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+.subtab,
+.subtab-bump {
+  background: none;
+  border: 0;
+  color: var(--text-2);
+  cursor: pointer;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 10px 16px;
+  position: relative;
+}
+.subtab.on {
+  color: #fff;
+}
+.subtab.on::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 3px;
+  background: var(--accent);
+}
+.subtab:hover {
+  color: #fff;
+}
+.subtab-bump {
+  padding: 8px 6px;
+  display: grid;
+  place-items: center;
+  opacity: 0.85;
+}
+.subtab-bump .glyph {
+  display: inline-grid;
+  place-items: center;
+  color: #fff;
+}

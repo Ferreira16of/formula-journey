@@ -1,0 +1,63 @@
+.offers-page {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 12px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+.offers-page .page-head h1 {
+  font-size: clamp(28px, 5vh, 42px);
+}
+.offers-row {
+  display: grid;
+  gap: 12px;
+  min-height: 0;
+}
+.offer {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+}
+.offer-body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.3vh, 12px);
+  padding: clamp(10px, 2vh, 18px);
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.offer-msg {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.offer-body > div[style*='repeat(4, 1fr)'] {
+  gap: 4px !important;
+}
+.offer-mini {
+  display: grid;
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border-top: 2px solid var(--line-2);
+}
+.offer-mini b {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 15px;
+}
+.offer .panel {
+  padding: 8px 10px !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+.offer .panel::before {
+  display: none;
+}
+.offer .attr {
+  grid-template-columns: 110px 1fr 34px !important;
+}
+.offer .attr-label {
+  font-size: 12px !important;
+}

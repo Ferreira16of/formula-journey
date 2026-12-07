@@ -1,0 +1,386 @@
+.shell {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  height: 100%;
+  overflow: hidden;
+}
+.shell-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(1100px 500px at 85% -10%, color-mix(in srgb, var(--cat) 22%, transparent), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(232, 17, 45, 0.12), transparent 60%),
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.016) 0 2px, transparent 2px 56px),
+    linear-gradient(180deg, #0a0e15, #06080b);
+}
+.shell-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 0 40%, rgba(255, 255, 255, 0.035) 50%, transparent 60% 100%);
+  background-size: 300% 100%;
+  animation: sweep 9s linear infinite;
+}
+@keyframes sweep {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -150% 0;
+  }
+}
+
+/* ---------- barra superior ---------- */
+.gbar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 20px;
+  background: linear-gradient(180deg, rgba(5, 7, 10, 0.95), rgba(5, 7, 10, 0.7));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+}
+.gbar-logo {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+}
+.gbar-logo b {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  font-size: 17px;
+  line-height: 1;
+}
+.gbar-logo span {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--cat);
+  font-weight: 700;
+}
+.logo-mark.sm {
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  clip-path: polygon(22% 100%, 48% 0, 100% 0, 92% 22%, 60% 22%, 55% 40%, 85% 40%, 78% 60%, 49% 60%, 38% 100%);
+  display: inline-block;
+  filter: drop-shadow(0 4px 12px rgba(232, 17, 45, 0.5));
+}
+.gtabs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+}
+.gtabs-title {
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+}
+.gtab {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 10px 14px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 15px;
+  color: var(--text-3);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+.gtab:hover {
+  color: var(--text);
+}
+.gtab.on {
+  color: #fff;
+}
+.gtab.on::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 3px;
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--accent), 0 0 4px var(--accent);
+  transform: skewX(-20deg);
+  animation: tabIn 0.25s ease;
+}
+@keyframes tabIn {
+  from {
+    transform: skewX(-20deg) scaleX(0.2);
+    opacity: 0;
+  }
+}
+.gtab-bump {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+.gbar-right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.gdriver {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 4px 14px 4px 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  cursor: pointer;
+}
+.gdriver b {
+  display: block;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+.gdriver span {
+  font-size: 11.5px;
+  color: var(--text-3);
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.gicon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--text-2);
+}
+.gicon:hover {
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* ---------- faixa da próxima etapa ---------- */
+.gnext {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 7px 20px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--cat) 18%, transparent), transparent 60%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 13px;
+}
+.gnext-tag {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 12px;
+  background: var(--cat);
+  color: #05070a;
+  padding: 2px 10px;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+.gnext-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+}
+.gnext .btn {
+  margin-left: auto;
+}
+
+/* ---------- conteúdo e rodapé ---------- */
+.content {
+  overflow: auto;
+  padding: 22px 26px;
+  min-height: 0;
+}
+.gfoot {
+  padding: 8px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(5, 7, 10, 0.85);
+}
+.page {
+  display: grid;
+  gap: 18px;
+  max-width: 1420px;
+  margin: 0 auto;
+}
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+.page-head h1 {
+  margin: 4px 0 0;
+  font-size: 44px;
+  font-style: italic;
+}
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.cols-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.cols-main {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.link {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.link:hover {
+  color: var(--accent-2);
+}
+@media (max-width: 1250px) {
+  .gtab {
+    padding: 10px 9px;
+    font-size: 13.5px;
+  }
+  .gdriver div {
+    display: none;
+  }
+}
+@media (max-width: 1100px) {
+  .cols-main,
+  .cols-2,
+  .cols-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- tela única (sem rolar a página) ---------- */
+.shell {
+  grid-template-rows: auto 1fr auto;
+}
+.content {
+  padding: 14px 20px;
+}
+.content-page {
+  height: 100%;
+}
+.fit {
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  gap: 14px;
+}
+.scroll-y {
+  overflow-y: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+}
+.gbar-go {
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+  padding: 0;
+}
+.gmenu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(3, 5, 8, 0.72);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  animation: fadeIn 0.18s ease both;
+}
+.gmenu-card {
+  width: min(420px, 92vw);
+  display: grid;
+  gap: 8px;
+  padding: 26px;
+  background: linear-gradient(180deg, rgba(20, 26, 37, 0.98), rgba(10, 13, 19, 0.98));
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+.gmenu-title {
+  font-size: 40px;
+  font-style: italic;
+  margin-bottom: 8px;
+}
+.gmenu-item {
+  text-align: left;
+  padding: 13px 18px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 18px;
+  color: var(--text-2);
+  background: rgba(255, 255, 255, 0.04);
+  border: none;
+  cursor: pointer;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  transition: background 0.12s, color 0.12s;
+}
+.gmenu-item:hover,
+.gmenu-item:focus {
+  background: var(--accent);
+  color: #fff;
+}
+.glyph.g-RS {
+  background: #3a4458;
+  font-size: 10px;
+}
+.weekend {
+  grid-template-rows: auto minmax(0, 1fr);
+  max-width: 1500px;
+  margin: 0 auto;
+  width: 100%;
+}
+.weekend .page-head h1 {
+  font-size: 36px;
+}
+.wk-cols {
+  min-height: 0;
+  height: 100%;
+  align-items: stretch;
+}
+.wk-col {
+  min-height: 0;
+  padding-right: 4px;
+}
